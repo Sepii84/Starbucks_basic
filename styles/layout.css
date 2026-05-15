@@ -1,0 +1,47 @@
+.site-header,
+.site-footer {
+  border-bottom: 1px solid #ddd;
+  padding: 1rem;
+}
+
+.site-footer {
+  border-bottom: 0;
+  border-top: 1px solid #ddd;
+}
+
+.site-brand {
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.site-main {
+  min-height: 70vh;
+}
+
+.page-shell {
+  padding: 2rem 1rem;
+}
+
+.hero-section,
+.menu-category,
+.section-title {
+  margin-bottom: 1.5rem;
+}
+
+.input-field {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 20rem;
+}
+
+.input-field input {
+  border: 1px solid #ccc;
+  font: inherit;
+  padding: 0.5rem;
+}

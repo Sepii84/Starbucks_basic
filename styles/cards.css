@@ -1,0 +1,9 @@
+.card {
+  border: 1px solid #ddd;
+  padding: 1rem;
+}
+
+.card-grid {
+  display: grid;
+  gap: 1rem;
+}
