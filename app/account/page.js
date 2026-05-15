@@ -1,9 +1,52 @@
 export default function AccountPage() {
   return (
-    <section className="page-shell">
-      {/* Antigravity: build the final account placeholder UI here. */}
-      <h1>Account Page</h1>
-      <p>Profile placeholder. UI will be built later by Antigravity.</p>
-    </section>
+    <div style={{ padding: "3rem 2rem", maxWidth: "1000px", margin: "0 auto", minHeight: "70vh" }}>
+      <header style={{ marginBottom: "2rem", paddingBottom: "1rem", borderBottom: "1px solid var(--sb-gray-dark)" }}>
+        <h1 style={{ fontSize: "2.5rem", fontWeight: "800", color: "var(--sb-black)", marginBottom: "0.5rem" }}>Good morning, John ☕</h1>
+        <p style={{ color: "#666", fontSize: "1.1rem" }}>Welcome to your Starbucks Rewards dashboard.</p>
+      </header>
+
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 2fr", gap: "2rem", alignItems: "start" }}>
+        {/* Sidebar / Profile Card */}
+        <aside style={{ background: "var(--sb-gray)", borderRadius: "12px", padding: "2rem", textAlign: "center", border: "1px solid var(--sb-gray-dark)" }}>
+          <div style={{ width: "100px", height: "100px", borderRadius: "50%", background: "var(--sb-green)", color: "white", fontSize: "2.5rem", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 1rem", fontWeight: "bold" }}>
+            JD
+          </div>
+          <h2 style={{ fontSize: "1.5rem", fontWeight: "700", marginBottom: "0.5rem" }}>John Doe</h2>
+          <p style={{ color: "#666", marginBottom: "1.5rem" }}>Member since 2024</p>
+          
+          <div style={{ padding: "1rem", background: "white", borderRadius: "8px", border: "1px solid var(--sb-gray-dark)" }}>
+            <div style={{ fontSize: "2rem", fontWeight: "800", color: "var(--sb-green)" }}>142<span style={{ fontSize: "1rem" }}>★</span></div>
+            <p style={{ fontSize: "0.9rem", color: "#666", marginTop: "0.5rem" }}>8 Stars until your next Reward</p>
+          </div>
+        </aside>
+
+        {/* Main Content Area */}
+        <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
+          {/* Recent Orders */}
+          <section className="card">
+            <h3 style={{ fontSize: "1.2rem", fontWeight: "700", marginBottom: "1.5rem", paddingBottom: "0.5rem", borderBottom: "1px solid var(--sb-gray-dark)" }}>Recent Orders</h3>
+            <div style={{ color: "#666", padding: "2rem 0", textAlign: "center", background: "var(--sb-gray)", borderRadius: "8px" }}>
+              <span style={{ fontSize: "2rem", display: "block", marginBottom: "0.5rem" }}>🧾</span>
+              <p>You haven't placed any orders recently.</p>
+              <button className="button button-primary" style={{ marginTop: "1rem" }}>Start an Order</button>
+            </div>
+          </section>
+
+          {/* Account Settings */}
+          <section className="card">
+            <h3 style={{ fontSize: "1.2rem", fontWeight: "700", marginBottom: "1.5rem", paddingBottom: "0.5rem", borderBottom: "1px solid var(--sb-gray-dark)" }}>Account Settings</h3>
+            <ul style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+              {['Personal Info', 'Payment Methods', 'Order History', 'Communication Preferences'].map(setting => (
+                <li key={setting} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: "1rem", borderBottom: "1px solid var(--sb-gray-dark)" }}>
+                  <span style={{ fontWeight: "600", color: "var(--sb-black)" }}>{setting}</span>
+                  <button className="button button-secondary" style={{ padding: "0.25rem 0.75rem", fontSize: "0.85rem" }}>Edit</button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
   );
 }

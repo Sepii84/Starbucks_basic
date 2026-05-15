@@ -1,8 +1,37 @@
 .button {
-  border: 1px solid #222;
-  background: #fff;
-  color: #222;
+  border: 1px solid var(--sb-green);
+  background: var(--sb-white);
+  color: var(--sb-green);
   cursor: pointer;
   font: inherit;
-  padding: 0.5rem 0.75rem;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  transition: all 0.2s ease;
+  display: inline-block;
+  text-align: center;
+}
+
+.button:hover {
+  background: var(--sb-gray);
+}
+
+.button-primary {
+  background: var(--sb-green);
+  color: var(--sb-white);
+  border-color: var(--sb-green);
+}
+
+.button-primary:hover {
+  background: var(--sb-green-dark);
+  border-color: var(--sb-green-dark);
+}
+
+.button-secondary {
+  border-color: var(--sb-black);
+  color: var(--sb-black);
+}
+
+.button-secondary:hover {
+  background: rgba(0, 0, 0, 0.05);
 }

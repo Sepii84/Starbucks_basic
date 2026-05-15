@@ -1,9 +1,33 @@
 .card {
-  border: 1px solid #ddd;
-  padding: 1rem;
+  border: 1px solid var(--sb-gray-dark);
+  border-radius: 8px;
+  padding: 1.5rem;
+  background: var(--sb-white);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
 }
 
 .card-grid {
   display: grid;
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.card-image-placeholder {
+  background: var(--sb-gray);
+  height: 200px;
+  margin: -1.5rem -1.5rem 1.5rem -1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-weight: 600;
+  font-size: 1.2rem;
 }

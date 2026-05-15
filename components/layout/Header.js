@@ -1,10 +1,12 @@
+import Link from "next/link";
 import Navbar from "./Navbar";
 
 export default function Header() {
   return (
     <header className="site-header">
-      {/* Antigravity: build the final header UI here. */}
-      <div className="site-brand">Starbucks Basic</div>
+      <Link href="/" className="site-brand">
+        Starbucks
+      </Link>
       <Navbar />
     </header>
   );

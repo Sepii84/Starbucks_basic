@@ -1,7 +1,6 @@
-export default function Button({ children = "Button", type = "button" }) {
+export default function Button({ children, variant = "primary", className = "", ...props }) {
   return (
-    <button className="button" type={type}>
-      {/* Antigravity: build the final button UI here. */}
+    <button className={`button button-${variant} ${className}`} {...props}>
       {children}
     </button>
   );

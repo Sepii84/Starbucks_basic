@@ -1,9 +1,8 @@
-export default function Input({ label = "Input", type = "text", name = "input" }) {
+export default function Input({ label, type = "text", id, className = "", ...props }) {
   return (
-    <label className="input-field">
-      {/* Antigravity: build the final input UI here. */}
-      <span>{label}</span>
-      <input type={type} name={name} placeholder="Placeholder input" />
-    </label>
+    <div className={`input-field ${className}`}>
+      {label && <label htmlFor={id}>{label}</label>}
+      <input type={type} id={id} {...props} />
+    </div>
   );
 }
