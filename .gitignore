@@ -2,6 +2,9 @@ node_modules
 .next
 out
 dist
+generated/prisma
+prisma/*.db
+prisma/*.db-journal
 .env
 .env.local
 .env.development.local

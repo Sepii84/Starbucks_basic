@@ -1,12 +1,8 @@
-"use client";
-
-import Input from "@/components/ui/Input";
-import Button from "@/components/ui/Button";
+import ContactForm from "@/components/contact/ContactForm";
 
 export default function ContactPage() {
   return (
     <div>
-      {/* Page header */}
       <section
         style={{
           background: "var(--sb-gray)",
@@ -31,7 +27,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Body */}
       <section
         style={{
           maxWidth: "1200px",
@@ -43,7 +38,6 @@ export default function ContactPage() {
           alignItems: "start",
         }}
       >
-        {/* Form */}
         <div>
           <h2
             style={{
@@ -54,36 +48,9 @@ export default function ContactPage() {
           >
             Send a Message
           </h2>
-          <form
-            style={{ display: "flex", flexDirection: "column", gap: "1rem" }}
-          >
-            <Input label="Full Name" type="text" id="contact-name" placeholder="Your full name" />
-            <Input label="Email Address" type="email" id="contact-email" placeholder="you@example.com" />
-            <Input label="Subject" type="text" id="contact-subject" placeholder="What is your message about?" />
-            
-            <div className="input-field">
-              <label htmlFor="contact-message">Message</label>
-              <textarea
-                id="contact-message"
-                rows={5}
-                placeholder="Write your message here..."
-                style={{
-                  resize: "vertical",
-                  fontFamily: "inherit",
-                  fontSize: "1rem",
-                }}
-              />
-            </div>
-            <Button
-              variant="primary"
-              style={{ marginTop: "0.5rem", alignSelf: "flex-start", padding: "0.85rem 2rem" }}
-            >
-              Send Message
-            </Button>
-          </form>
+          <ContactForm />
         </div>
 
-        {/* Contact info */}
         <div style={{ paddingTop: "0.5rem" }}>
           <h2
             style={{
@@ -99,24 +66,24 @@ export default function ContactPage() {
           >
             {[
               {
-                icon: "📍",
+                icon: "Address",
                 label: "Address",
                 value: "2401 Utah Ave S, Seattle, WA 98134, USA",
               },
               {
-                icon: "📞",
+                icon: "Phone",
                 label: "Phone",
                 value: "+1 (800) 782-7282",
               },
               {
-                icon: "✉️",
+                icon: "Email",
                 label: "Email",
                 value: "customerservice@starbucks.com",
               },
               {
-                icon: "🕐",
+                icon: "Hours",
                 label: "Hours",
-                value: "Mon – Fri: 6:00 AM – 9:00 PM\nSat – Sun: 7:00 AM – 8:00 PM",
+                value: "Mon - Fri: 6:00 AM - 9:00 PM\nSat - Sun: 7:00 AM - 8:00 PM",
               },
             ].map((item) => (
               <div
@@ -130,7 +97,7 @@ export default function ContactPage() {
                   borderRadius: "8px",
                 }}
               >
-                <span style={{ fontSize: "1.4rem" }}>{item.icon}</span>
+                <span style={{ fontSize: "0.8rem", fontWeight: "700", color: "var(--sb-green)", width: "4rem" }}>{item.icon}</span>
                 <div>
                   <p
                     style={{

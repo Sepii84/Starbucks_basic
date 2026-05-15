@@ -1,6 +1,6 @@
 # Frontend Guide
 
-Antigravity can later build the frontend UI inside the existing Next.js files.
+Antigravity can later refine the frontend UI inside the existing Next.js files.
 
 ## Allowed Frontend Areas
 
@@ -16,11 +16,11 @@ Antigravity can later build the frontend UI inside the existing Next.js files.
 
 ## Current Rules
 
-- Keep the project in JavaScript, not TypeScript.
-- Do not add backend logic.
-- Do not add database connections.
-- Do not add authentication behavior.
-- Do not add API routes.
-- Do not connect Django or Python yet.
+- Keep visual/frontend files close to the existing JavaScript structure unless a small typed integration component is useful.
+- Preserve backend integration points when changing forms or page data loading.
+- Do not remove calls to `/api/auth/*`, `/api/menu`, `/api/admin/menu`, or `/api/contact`.
+- Do not store sensitive data in localStorage.
+- Do not change backend route contracts without updating `docs/API_CONTRACT.md`.
+- Do not connect Django or Python unless a future backend phase explicitly asks for it.
 
-Static mock data can be adjusted for frontend display needs, but it must remain local and static until the backend stage begins.
+Static mock data can still be adjusted for fallback display needs.

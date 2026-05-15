@@ -1,20 +1,31 @@
 # Future Backend Plan
 
-The future backend is expected to use Python and Django.
+The BASIC backend is now implemented inside the Next.js project with Prisma and SQLite.
+
+## Current Backend
+
+- Next.js route handlers
+- Prisma ORM
+- SQLite local database
+- Signed httpOnly cookie sessions
+- bcrypt password hashing
+- Zod validation
 
 ## Later Stages
 
 Future work may include:
 
-- Django project setup
-- Database models for menu items
-- Database models for user login and account information
-- Authentication and account management
-- API routes for frontend data
-- Admin tools for menu management
+- Migrating from SQLite to PostgreSQL
+- Adding a database-backed session table if longer-lived session management is needed
+- Expanding admin contact message management
+- Adding richer account/profile editing
+- Adding order history and rewards data models
+- Adding production email delivery for contact messages
+- Considering Django only if the project grows beyond the BASIC Next.js backend scope
 
-## Not Implemented Now
+## Still Out of Scope
 
-This stage must not implement Django, database tables, authentication logic, API routes, backend services, or real login functionality.
-
-The current project is intentionally frontend structure only.
+- Payment systems
+- External email services
+- Complex production infrastructure
+- Real Starbucks integrations

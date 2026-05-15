@@ -16,6 +16,12 @@
   background: var(--sb-gray);
 }
 
+.button:disabled,
+.button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
 .button-primary {
   background: var(--sb-green);
   color: var(--sb-white);

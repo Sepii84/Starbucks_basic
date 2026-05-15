@@ -1,0 +1,57 @@
+# Auth Flow
+
+This BASIC version uses signed httpOnly cookies for session handling.
+
+## Registration
+
+1. The login page can switch to account creation mode.
+2. The client posts `name`, `email`, and `password` to `/api/auth/register`.
+3. The server validates input with Zod.
+4. The server hashes the password with bcrypt.
+5. The server creates a `USER` account.
+6. The server sets an httpOnly session cookie and returns a public user object.
+
+## Login
+
+1. The client posts `email` and `password` to `/api/auth/login`.
+2. The server validates input.
+3. The server finds the user by email.
+4. The password is compared with the stored bcrypt hash.
+5. On success, the server sets a signed httpOnly cookie.
+
+## Logout
+
+1. The client posts to `/api/auth/logout`.
+2. The server clears the session cookie.
+3. The client redirects to `/login`.
+
+## Session Checking
+
+- `/api/auth/me` returns the current public user when the cookie is valid.
+- `app/account/page.js` reads the session on the server and shows account content only for authenticated users.
+- Invalid or expired cookies are treated as logged out.
+
+## Admin Protection
+
+- `app/admin/page.js` checks the current server-side user.
+- Admin API routes call `requireAdmin`.
+- Unauthenticated requests receive `401`.
+- Authenticated non-admin users receive `403`.
+- Client-provided role values are ignored for auth decisions.
+
+## Local Development Admin
+
+The seed script creates an idempotent local admin account:
+
+- Email: `admin@starbucks.local`
+- Password: `Admin12345!`
+
+The password is hashed before it is stored in the database. These credentials are for local development only.
+
+## Security Notes
+
+- Password hashes are never returned by API responses.
+- Session cookies are httpOnly and SameSite=Lax.
+- `AUTH_SECRET` signs session cookies and must be set to a strong value.
+- Sensitive data is not stored in localStorage.
+- API inputs are validated with Zod.
