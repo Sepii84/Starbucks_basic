@@ -23,7 +23,8 @@ This BASIC version uses signed httpOnly cookies for session handling.
 
 1. The client posts to `/api/auth/logout`.
 2. The server clears the session cookie.
-3. The client redirects to `/login`.
+3. The client redirects to `/`.
+4. Auth-aware navigation refreshes and shows `Login` again.
 
 ## Session Checking
 
@@ -38,6 +39,32 @@ This BASIC version uses signed httpOnly cookies for session handling.
 - Unauthenticated requests receive `401`.
 - Authenticated non-admin users receive `403`.
 - Client-provided role values are ignored for auth decisions.
+
+## Header Navigation
+
+The header uses a small client component, `components/layout/AuthNav.tsx`, to call `/api/auth/me`.
+
+Logged out:
+
+- Shows `Login`
+- Hides `Account Panel`
+- Hides `Admin Panel`
+
+Logged in as `USER`:
+
+- Hides `Login`
+- Shows `Account Panel`
+- Hides `Admin Panel`
+- Shows `Logout`
+
+Logged in as `ADMIN`:
+
+- Hides `Login`
+- Shows `Account Panel`
+- Shows `Admin Panel`
+- Shows `Logout`
+
+The backend still enforces all protected routes and admin APIs. Header visibility is only a UI convenience.
 
 ## Local Development Admin
 

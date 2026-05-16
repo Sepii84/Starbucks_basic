@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth/session";
 import LogoutButton from "@/components/auth/LogoutButton";
+import AccountOrdersPanel from "@/components/orders/AccountOrdersPanel";
 
 export const dynamic = "force-dynamic";
 
@@ -60,14 +61,7 @@ export default async function AccountPage() {
         </aside>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
-          <section className="card">
-            <h3 style={{ fontSize: "1.2rem", fontWeight: "700", marginBottom: "1.5rem", paddingBottom: "0.5rem", borderBottom: "1px solid var(--sb-gray-dark)" }}>Recent Orders</h3>
-            <div style={{ color: "#666", padding: "2rem 0", textAlign: "center", background: "var(--sb-gray)", borderRadius: "8px" }}>
-              <span style={{ fontSize: "2rem", display: "block", marginBottom: "0.5rem" }}>Orders</span>
-              <p>You haven't placed any orders recently.</p>
-              <Link href="/menu" className="button button-primary" style={{ marginTop: "1rem" }}>Browse Menu</Link>
-            </div>
-          </section>
+          <AccountOrdersPanel />
 
           <section className="card">
             <h3 style={{ fontSize: "1.2rem", fontWeight: "700", marginBottom: "1.5rem", paddingBottom: "0.5rem", borderBottom: "1px solid var(--sb-gray-dark)" }}>Account Settings</h3>

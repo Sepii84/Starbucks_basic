@@ -3,7 +3,7 @@ import { menuItems } from "@/data/menuItems";
 import { getFeaturedMenuItems } from "@/lib/menu/queries";
 import SectionTitle from "@/components/ui/SectionTitle";
 import Card from "@/components/ui/Card";
-import Button from "@/components/ui/Button";
+import OrderButton from "@/components/orders/OrderButton";
 
 export default async function FeaturedMenu() {
   let featuredItems = menuItems.slice(0, 3);
@@ -35,7 +35,7 @@ export default async function FeaturedMenu() {
                 {item.category}
                 {item.price ? ` - $${Number(item.price).toFixed(2)}` : ""}
               </span>
-              <Button variant="primary" disabled style={{ padding: '0.5rem 1rem', fontSize: '0.85rem' }}>Ordering coming soon</Button>
+              <OrderButton menuItemId={item.id} />
             </div>
           </Card>
         ))}

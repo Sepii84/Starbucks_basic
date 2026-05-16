@@ -15,6 +15,7 @@ model User {
   role         String   @default("USER")
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+  orders       Order[]
 }
 
 model MenuItem {
@@ -28,6 +29,7 @@ model MenuItem {
   isFeatured  Boolean  @default(false)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  orderItems   OrderItem[]
 }
 
 model ContactMessage {
@@ -37,4 +39,33 @@ model ContactMessage {
   message   String
   status    String   @default("NEW")
   createdAt DateTime @default(now())
+}
+
+model Order {
+  id        String      @id @default(cuid())
+  userId    String
+  status    String      @default("CART")
+  total     Float       @default(0)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     OrderItem[]
+
+  @@index([userId, status])
+}
+
+model OrderItem {
+  id         String   @id @default(cuid())
+  orderId    String
+  menuItemId String
+  quantity   Int
+  unitPrice  Float
+  lineTotal  Float
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id])
+
+  @@unique([orderId, menuItemId])
+  @@index([menuItemId])
 }

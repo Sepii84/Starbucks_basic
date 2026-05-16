@@ -46,6 +46,7 @@ export default function LoginForm() {
       }
 
       setMessage(mode === "login" ? "Signed in successfully." : "Account created successfully.");
+      window.dispatchEvent(new Event("auth-changed"));
       router.push("/account");
       router.refresh();
     } catch {

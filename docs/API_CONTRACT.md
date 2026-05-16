@@ -254,3 +254,112 @@ Success `201`:
 ```
 
 Errors: `400` validation/invalid JSON.
+
+## Orders
+
+### POST `/api/orders/items`
+
+Purpose: add a menu item to the current user's active cart order.
+
+Auth required: USER or ADMIN
+
+Request:
+
+```json
+{
+  "menuItemId": "menu_id",
+  "quantity": 1
+}
+```
+
+Rules:
+
+- Creates a `CART` order if the user does not already have one.
+- If the menu item is already in the cart, increases quantity.
+- Reads price from the database; client prices are ignored.
+- Rejects unavailable menu items.
+
+Success `201`:
+
+```json
+{
+  "success": true,
+  "message": "Added to your order.",
+  "order": {
+    "id": "order_id",
+    "userId": "user_id",
+    "status": "CART",
+    "total": 9.9,
+    "items": [
+      {
+        "id": "order_item_id",
+        "menuItemId": "menu_id",
+        "quantity": 2,
+        "unitPrice": 4.95,
+        "lineTotal": 9.9,
+        "menuItem": {
+          "id": "menu_id",
+          "name": "Caffe Latte",
+          "category": "Coffee",
+          "isAvailable": true
+        }
+      }
+    ]
+  }
+}
+```
+
+Errors: `400` validation/unavailable item, `401` authentication required.
+
+### GET `/api/orders/me`
+
+Purpose: return the current user's active cart and order history.
+
+Auth required: USER or ADMIN
+
+Success `200`:
+
+```json
+{
+  "success": true,
+  "activeCart": {
+    "id": "order_id",
+    "status": "CART",
+    "total": 4.95,
+    "items": []
+  },
+  "orders": []
+}
+```
+
+Rules:
+
+- Returns only orders owned by the current user.
+- Does not expose other users' orders.
+
+Errors: `401` authentication required.
+
+### POST `/api/orders/place`
+
+Purpose: convert the current user's non-empty `CART` order into a `PLACED` order.
+
+Auth required: USER or ADMIN
+
+Request: no body required.
+
+Success `200`:
+
+```json
+{
+  "success": true,
+  "message": "Order placed.",
+  "order": {
+    "id": "order_id",
+    "status": "PLACED",
+    "total": 4.95,
+    "items": []
+  }
+}
+```
+
+Errors: `400` no active cart, `401` authentication required.

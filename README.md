@@ -86,9 +86,29 @@ npm run db:reset
 - Public menu API
 - Admin menu create/update/delete API
 - Admin menu availability/featured toggles
+- Basic cart/order API
+- Menu item ordering for logged-in users
+- Account page active cart and recent orders
 - Contact message API
 - Prisma SQLite database
 - Basic backend tests
+
+## Ordering Flow
+
+Logged-out visitors see `Login to order` on menu items and are sent to `/login`.
+
+Logged-in users can click `Add to order`. This creates or updates their active `CART` order. Re-adding the same item increases quantity. The account page shows the current cart with item name, quantity, unit price, line total, and order total.
+
+The account page has a `Place Order` button that changes the active cart from `CART` to `PLACED`. No payments, delivery, discounts, or checkout integrations are included in this BASIC version.
+
+To test locally:
+
+1. Run `npm run prisma:seed`.
+2. Sign in with the local admin account or create a new user from `/login`.
+3. Visit `/menu`.
+4. Click `Add to order`.
+5. Visit `/account`.
+6. Click `Place Order`.
 
 ## Functional Buttons
 

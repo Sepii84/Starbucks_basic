@@ -1,5 +1,5 @@
 import Card from "@/components/ui/Card";
-import Button from "@/components/ui/Button";
+import OrderButton from "@/components/orders/OrderButton";
 
 export default function MenuCard({ item }) {
   return (
@@ -12,7 +12,7 @@ export default function MenuCard({ item }) {
           {item?.category || "Category"}
           {item?.price ? ` - $${Number(item.price).toFixed(2)}` : ""}
         </span>
-        <Button variant="primary" disabled style={{ padding: '0.5rem 1rem', fontSize: '0.85rem' }}>Ordering coming soon</Button>
+        {item?.id ? <OrderButton menuItemId={item.id} /> : null}
       </div>
     </Card>
   );
