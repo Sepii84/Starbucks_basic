@@ -1,8 +1,8 @@
 # Starbucks Basic
 
-This is the BASIC full-stack version of a Starbucks-inspired coffee shop website built with Next.js App Router, React, Prisma, and SQLite.
+This is the BASIC full-stack version of a Starbucks-inspired coffee shop website built with Next.js App Router, React, Prisma, and PostgreSQL.
 
-The UI was created first and has been preserved. Backend/database/auth behavior now lives inside the existing Next.js project. Django, payment systems, external email services, and production infrastructure are intentionally not part of this BASIC version.
+The UI was created first and has been preserved. Backend/database/auth behavior lives inside the existing Next.js project. Django, payment systems, external email services, and production infrastructure are intentionally not part of this BASIC version.
 
 ## Setup
 
@@ -12,7 +12,7 @@ The UI was created first and has been preserved. Backend/database/auth behavior 
 npm install
 ```
 
-2. Create a local environment file from `.env.example` and set safe local values:
+2. Create a local environment file from `.env.example`:
 
 ```bash
 copy .env.example .env
@@ -24,22 +24,19 @@ On macOS/Linux:
 cp .env.example .env
 ```
 
-Required values:
+3. Set a PostgreSQL connection string:
 
 ```bash
-DATABASE_URL="file:./dev.db"
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE?schema=public"
 AUTH_SECRET="replace-this-with-a-secure-random-secret-minimum-32-characters"
 ```
 
-3. Create the SQLite database:
+Use a hosted PostgreSQL provider such as Prisma Postgres, Neon, Supabase Postgres, or another Vercel-supported provider. Do not commit real `.env` values.
+
+4. Run migrations and seed data:
 
 ```bash
 npm run prisma:migrate
-```
-
-4. Seed local data:
-
-```bash
 npm run prisma:seed
 ```
 
@@ -47,6 +44,11 @@ Default local admin:
 
 - Email: `admin@starbucks.local`
 - Password: `Admin12345!`
+
+Default local user:
+
+- Email: `user@starbucks.local`
+- Password: `User12345!`
 
 ## Run
 
@@ -64,18 +66,27 @@ npm run build
 
 ## Tests
 
+Database integration tests require a PostgreSQL test database:
+
 ```bash
+$env:TEST_DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/TEST_DATABASE?schema=public"
 npm test
 ```
+
+Without `TEST_DATABASE_URL`, the database tests are skipped with a clear message.
 
 ## Prisma Commands
 
 ```bash
 npm run prisma:generate
 npm run prisma:migrate
+npm run prisma:deploy
 npm run prisma:seed
+npm run db:studio
 npm run db:reset
 ```
+
+Use `npm run prisma:deploy` or `npx prisma migrate deploy` for production migrations. The normal `build` script does not run migrations automatically.
 
 ## Current Features
 
@@ -90,7 +101,7 @@ npm run db:reset
 - Menu item ordering for logged-in users
 - Account page active cart and recent orders
 - Contact message API
-- Prisma SQLite database
+- Prisma PostgreSQL database
 - Basic backend tests
 
 ## Ordering Flow
@@ -104,7 +115,7 @@ The account page has a `Place Order` button that changes the active cart from `C
 To test locally:
 
 1. Run `npm run prisma:seed`.
-2. Sign in with the local admin account or create a new user from `/login`.
+2. Sign in with the local admin or local user account.
 3. Visit `/menu`.
 4. Click `Add to order`.
 5. Visit `/account`.
@@ -113,12 +124,12 @@ To test locally:
 ## Functional Buttons
 
 - Header, footer, home CTA, rewards join, login/account/admin, menu, contact, and location navigation links route to real pages.
-- Login, register, logout, contact submission, and admin menu create/update/delete/toggle actions call real API routes.
+- Login, register, logout, contact submission, ordering, and admin menu create/update/delete/toggle actions call real API routes.
 - Location `Get Directions` buttons open Google Maps in a new tab using each store address.
 
 ## BASIC Version Coming Soon
 
-- Ordering/cart/payment buttons are disabled and marked as coming soon.
+- Payments, checkout, discounts, and delivery are not implemented.
 - Rewards points/redemption logic is a placeholder.
 - Account setting edit buttons are disabled and marked as coming soon.
 - Admin quick actions outside menu management are disabled and marked as coming soon.

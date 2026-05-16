@@ -6,6 +6,9 @@ const prisma = new PrismaClient();
 const adminEmail = process.env.SEED_ADMIN_EMAIL || "admin@starbucks.local";
 const adminPassword = process.env.SEED_ADMIN_PASSWORD || "Admin12345!";
 const adminName = process.env.SEED_ADMIN_NAME || "Local Admin";
+const userEmail = process.env.SEED_USER_EMAIL || "user@starbucks.local";
+const userPassword = process.env.SEED_USER_PASSWORD || "User12345!";
+const userName = process.env.SEED_USER_NAME || "Local User";
 
 const menuItems = [
   {
@@ -76,6 +79,20 @@ async function main() {
       email: adminEmail,
       passwordHash: await hashPassword(adminPassword),
       role: "ADMIN",
+    },
+  });
+
+  await prisma.user.upsert({
+    where: { email: userEmail },
+    update: {
+      name: userName,
+      role: "USER",
+    },
+    create: {
+      name: userName,
+      email: userEmail,
+      passwordHash: await hashPassword(userPassword),
+      role: "USER",
     },
   });
 

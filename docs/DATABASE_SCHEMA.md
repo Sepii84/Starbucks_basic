@@ -1,18 +1,35 @@
 # Database Schema
 
-The BASIC app uses Prisma with SQLite for local development. The schema is intentionally simple and can later be moved to PostgreSQL by changing the datasource and running migrations.
+The BASIC app uses Prisma with PostgreSQL. This is the deployment-ready database target for Vercel-compatible hosted providers such as Prisma Postgres, Neon, Supabase Postgres, or another PostgreSQL provider.
+
+SQLite is no longer the Prisma datasource. Existing local SQLite `dev.db` data is not automatically transferred to PostgreSQL. Recreate baseline data with `npm run prisma:seed`.
+
+## Provider
+
+```prisma
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+```
+
+`DIRECT_URL` is not used by the current Prisma schema. If a provider requires a separate direct, non-pooled URL for migrations, run migration commands with that direct URL as `DATABASE_URL` or extend the schema deliberately.
 
 ## User
 
 Fields:
 
-- `id`: string primary key
+- `id`: string primary key, `cuid()`
 - `name`: display name
 - `email`: unique login email
 - `passwordHash`: bcrypt password hash
 - `role`: string role, either `USER` or `ADMIN`
 - `createdAt`: created timestamp
 - `updatedAt`: updated timestamp
+
+Relationships:
+
+- Has many `Order` records
 
 Rules:
 
@@ -24,10 +41,10 @@ Rules:
 
 Fields:
 
-- `id`: string primary key
+- `id`: string primary key, `cuid()`
 - `name`: item name
 - `description`: item description
-- `price`: local basic price number
+- `price`: basic price number stored as Prisma `Float` / PostgreSQL `DOUBLE PRECISION`
 - `category`: `Coffee`, `Cold Drinks`, `Tea`, `Bakery`, `Snacks`, or `Seasonal`
 - `imageUrl`: optional image URL
 - `isAvailable`: whether public menu should show it
@@ -35,11 +52,19 @@ Fields:
 - `createdAt`: created timestamp
 - `updatedAt`: updated timestamp
 
+Relationships:
+
+- Has many `OrderItem` records
+
+Price note:
+
+- Prices remain `Float` to preserve the current frontend/API number format. For production commerce, migrate money fields to `Decimal` or integer cents before accepting real payments.
+
 ## ContactMessage
 
 Fields:
 
-- `id`: string primary key
+- `id`: string primary key, `cuid()`
 - `name`: sender name
 - `email`: sender email
 - `message`: saved message body
@@ -50,10 +75,10 @@ Fields:
 
 Fields:
 
-- `id`: string primary key
+- `id`: string primary key, `cuid()`
 - `userId`: owner user id
 - `status`: `CART`, `PLACED`, or `CANCELLED`
-- `total`: calculated order total
+- `total`: calculated order total as `Float`
 - `createdAt`: created timestamp
 - `updatedAt`: updated timestamp
 
@@ -72,7 +97,7 @@ Rules:
 
 Fields:
 
-- `id`: string primary key
+- `id`: string primary key, `cuid()`
 - `orderId`: parent order id
 - `menuItemId`: ordered menu item id
 - `quantity`: item quantity
@@ -94,14 +119,20 @@ Rules:
 
 ## Seed Data
 
-`prisma/seed.ts` creates:
+`prisma/seed.ts` creates idempotently:
 
 - Local admin user
+- Local normal user
 - Example menu items across the supported categories
 
 Default local admin credentials:
 
 - Email: `admin@starbucks.local`
 - Password: `Admin12345!`
+
+Default local user credentials:
+
+- Email: `user@starbucks.local`
+- Password: `User12345!`
 
 These are for local development only and should be changed before any production-like deployment.

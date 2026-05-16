@@ -1,6 +1,6 @@
 # API Contract
 
-All responses are JSON. Error responses use:
+All responses are JSON. Endpoints are unchanged after the PostgreSQL migration; data is stored through Prisma using the `DATABASE_URL` environment variable. Error responses use:
 
 ```json
 {

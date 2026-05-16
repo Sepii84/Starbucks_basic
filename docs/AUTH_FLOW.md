@@ -1,6 +1,6 @@
 # Auth Flow
 
-This BASIC version uses signed httpOnly cookies for session handling.
+This BASIC version uses signed httpOnly cookies for session handling. User and role data are stored in PostgreSQL through Prisma.
 
 ## Registration
 
@@ -68,12 +68,14 @@ The backend still enforces all protected routes and admin APIs. Header visibilit
 
 ## Local Development Admin
 
-The seed script creates an idempotent local admin account:
+The seed script creates idempotent local accounts:
 
 - Email: `admin@starbucks.local`
 - Password: `Admin12345!`
+- Email: `user@starbucks.local`
+- Password: `User12345!`
 
-The password is hashed before it is stored in the database. These credentials are for local development only.
+Passwords are hashed before they are stored in PostgreSQL. These credentials are for local development only.
 
 ## Security Notes
 

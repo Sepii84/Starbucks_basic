@@ -9,6 +9,8 @@ import { POST as addOrderItemPost } from "@/app/api/orders/items/route";
 import { GET as myOrdersGet } from "@/app/api/orders/me/route";
 import { createSessionToken, SESSION_COOKIE_NAME } from "@/lib/auth/session";
 
+const describeDatabase = process.env.SKIP_DB_TESTS === "true" ? describe.skip : describe;
+
 function jsonRequest(url: string, body: unknown, cookie?: string) {
   return new Request(url, {
     method: "POST",
@@ -24,19 +26,19 @@ function sessionCookie(userId: string, role = "USER") {
   return `${SESSION_COOKIE_NAME}=${createSessionToken(userId, role as "USER" | "ADMIN")}`;
 }
 
-beforeEach(async () => {
-  await prisma.contactMessage.deleteMany();
-  await prisma.orderItem.deleteMany();
-  await prisma.order.deleteMany();
-  await prisma.menuItem.deleteMany();
-  await prisma.user.deleteMany();
-});
+describeDatabase("backend behavior", () => {
+  beforeEach(async () => {
+    await prisma.contactMessage.deleteMany();
+    await prisma.orderItem.deleteMany();
+    await prisma.order.deleteMany();
+    await prisma.menuItem.deleteMany();
+    await prisma.user.deleteMany();
+  });
 
-afterAll(async () => {
-  await prisma.$disconnect();
-});
+  afterAll(async () => {
+    await prisma.$disconnect();
+  });
 
-describe("backend behavior", () => {
   it("hashes passwords without storing the plain password", async () => {
     const password = "SecretPass123!";
     const passwordHash = await hashPassword(password);
