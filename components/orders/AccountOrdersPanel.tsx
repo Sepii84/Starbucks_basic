@@ -109,8 +109,8 @@ export default function AccountOrdersPanel() {
 
       {activeCart && activeCart.items.length > 0 ? (
         <div style={{ display: "grid", gap: "1rem" }}>
-          <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left" }}>
+          <div className="responsive-table-wrap">
+            <table className="responsive-table">
               <thead>
                 <tr style={{ background: "var(--sb-gray)" }}>
                   <th style={{ padding: "0.75rem" }}>Item</th>
@@ -133,7 +133,7 @@ export default function AccountOrdersPanel() {
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
             <strong>Total: {formatCurrency(activeCart.total)}</strong>
-            <Button variant="primary" type="button" onClick={placeOrder} disabled={isPlacing}>
+            <Button variant="primary" type="button" onClick={placeOrder} disabled={isPlacing} className="mobile-full">
               {isPlacing ? "Placing..." : "Place Order"}
             </Button>
           </div>
@@ -142,7 +142,7 @@ export default function AccountOrdersPanel() {
         <div style={{ color: "#666", padding: "2rem 0", textAlign: "center", background: "var(--sb-gray)", borderRadius: "8px" }}>
           <span style={{ fontSize: "2rem", display: "block", marginBottom: "0.5rem" }}>Orders</span>
           <p>You have no items in your order yet.</p>
-          <Link href="/menu" className="button button-primary" style={{ marginTop: "1rem" }}>Browse Menu</Link>
+          <Link href="/menu" className="button button-primary mobile-full" style={{ marginTop: "1rem" }}>Browse Menu</Link>
         </div>
       )}
 

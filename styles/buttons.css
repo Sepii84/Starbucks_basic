@@ -10,6 +10,8 @@
   transition: all 0.2s ease;
   display: inline-block;
   text-align: center;
+  line-height: 1.2;
+  max-width: 100%;
 }
 
 .button:hover {
@@ -40,4 +42,32 @@
 
 .button-secondary:hover {
   background: rgba(0, 0, 0, 0.05);
+}
+
+.button-light {
+  background: var(--sb-white);
+  border-color: var(--sb-white);
+  color: var(--sb-green-dark);
+}
+
+.button-light:hover {
+  background: var(--sb-gray);
+  border-color: var(--sb-gray);
+}
+
+.button-outline-light {
+  background: transparent;
+  border-color: var(--sb-white);
+  color: var(--sb-white);
+}
+
+.button-outline-light:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 520px) {
+  .button {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
 }

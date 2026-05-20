@@ -13,11 +13,18 @@ This BASIC version uses signed httpOnly cookies for session handling. User and r
 
 ## Login
 
-1. The client posts `email` and `password` to `/api/auth/login`.
+1. The client posts `email`, `password`, and optional `rememberMe` to `/api/auth/login`.
 2. The server validates input.
 3. The server finds the user by email.
 4. The password is compared with the stored bcrypt hash.
 5. On success, the server sets a signed httpOnly cookie.
+
+## Session Duration
+
+- Normal login uses `SESSION_MAX_AGE_SECONDS`, defaulting to 7 days.
+- `Keep me signed in` uses `REMEMBER_ME_SESSION_MAX_AGE_SECONDS`, defaulting to 30 days.
+- Both modes use the same signed httpOnly cookie mechanism.
+- Sensitive auth data is not stored in localStorage.
 
 ## Logout
 

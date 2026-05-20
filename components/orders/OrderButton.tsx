@@ -93,8 +93,8 @@ export default function OrderButton({ menuItemId }: OrderButtonProps) {
 
   if (!user) {
     return (
-      <div style={{ display: "grid", gap: "0.35rem", justifyItems: "end" }}>
-        <Link href="/login" className="button button-primary" style={{ padding: "0.5rem 1rem", fontSize: "0.85rem" }}>
+      <div style={{ display: "grid", gap: "0.35rem", justifyItems: "end", minWidth: 0 }}>
+        <Link href="/login" className="button button-primary mobile-full" style={{ padding: "0.5rem 1rem", fontSize: "0.85rem" }}>
           Login to order
         </Link>
         {error ? <span style={{ color: "#b00020", fontSize: "0.8rem" }}>{error}</span> : null}
@@ -103,12 +103,13 @@ export default function OrderButton({ menuItemId }: OrderButtonProps) {
   }
 
   return (
-    <div style={{ display: "grid", gap: "0.35rem", justifyItems: "end" }}>
+    <div style={{ display: "grid", gap: "0.35rem", justifyItems: "end", minWidth: 0 }}>
       <Button
         variant="primary"
         type="button"
         onClick={addToOrder}
         disabled={isAdding}
+        className="mobile-full"
         style={{ padding: "0.5rem 1rem", fontSize: "0.85rem" }}
       >
         {isAdding ? "Adding..." : "Add to order"}

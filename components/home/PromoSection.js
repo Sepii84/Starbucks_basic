@@ -2,8 +2,8 @@ import Link from "next/link";
 
 export default function PromoSection() {
   return (
-    <section style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0', borderRadius: '12px', overflow: 'hidden', backgroundColor: 'var(--sb-gray)', marginBottom: '4rem' }}>
-      <div style={{ padding: '4rem 3rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+    <section className="split-grid" style={{ gap: 0, borderRadius: '8px', overflow: 'hidden', backgroundColor: 'var(--sb-gray)', marginBottom: '4rem' }}>
+      <div style={{ padding: 'clamp(2rem, 6vw, 4rem) clamp(1.25rem, 4vw, 3rem)', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
         <h2 style={{ fontSize: '2.5rem', fontWeight: '800', marginBottom: '1rem', color: 'var(--sb-green-dark)', lineHeight: '1.1' }}>
           Earn Free Coffee
         </h2>

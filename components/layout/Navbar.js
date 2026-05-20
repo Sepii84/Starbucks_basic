@@ -6,15 +6,15 @@ export default function Navbar() {
   const leftLinks = routes.filter(r => ["Home", "Menu", "Rewards", "About", "Contact", "Locations"].includes(r.label));
   
   return (
-    <nav className="site-nav" aria-label="Main navigation" style={{ width: '100%', display: 'flex', justifyContent: 'space-between', marginLeft: '2rem' }}>
-      <div style={{ display: 'flex', gap: '1.5rem' }}>
+    <nav className="site-nav" aria-label="Main navigation">
+      <div className="nav-links">
         {leftLinks.map((route) => (
           <Link key={route.path} href={route.path}>
             {route.label}
           </Link>
         ))}
       </div>
-      <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
+      <div className="auth-links">
         <AuthNav />
       </div>
     </nav>

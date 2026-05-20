@@ -32,11 +32,8 @@ export default function ContactPage() {
           maxWidth: "1200px",
           margin: "3rem auto",
           padding: "0 2rem",
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "4rem",
-          alignItems: "start",
         }}
+        className="split-grid"
       >
         <div>
           <h2
@@ -95,10 +92,11 @@ export default function ContactPage() {
                   padding: "1.25rem",
                   background: "var(--sb-gray)",
                   borderRadius: "8px",
+                  minWidth: 0,
                 }}
               >
-                <span style={{ fontSize: "0.8rem", fontWeight: "700", color: "var(--sb-green)", width: "4rem" }}>{item.icon}</span>
-                <div>
+                <span style={{ fontSize: "0.8rem", fontWeight: "700", color: "var(--sb-green)", width: "4rem", flex: "0 0 auto" }}>{item.icon}</span>
+                <div style={{ minWidth: 0 }}>
                   <p
                     style={{
                       fontWeight: "700",

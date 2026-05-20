@@ -7,6 +7,7 @@ import type { PublicUser, UserRole } from "@/lib/types";
 
 export const SESSION_COOKIE_NAME = "sb_basic_session";
 const DEFAULT_SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 7;
+const DEFAULT_REMEMBER_ME_MAX_AGE_SECONDS = 60 * 60 * 24 * 30;
 
 type SessionPayload = {
   userId: string;
@@ -28,11 +29,20 @@ function getAuthSecret() {
   return "dev-only-insecure-auth-secret-change-before-production";
 }
 
-function getSessionMaxAgeSeconds() {
-  const configured = Number(process.env.SESSION_MAX_AGE_SECONDS);
+function getConfiguredMaxAgeSeconds(name: string, fallback: number) {
+  const configured = Number(process.env[name]);
   return Number.isFinite(configured) && configured > 0
     ? configured
-    : DEFAULT_SESSION_MAX_AGE_SECONDS;
+    : fallback;
+}
+
+function getSessionMaxAgeSeconds(rememberMe = false) {
+  return rememberMe
+    ? getConfiguredMaxAgeSeconds(
+        "REMEMBER_ME_SESSION_MAX_AGE_SECONDS",
+        DEFAULT_REMEMBER_ME_MAX_AGE_SECONDS,
+      )
+    : getConfiguredMaxAgeSeconds("SESSION_MAX_AGE_SECONDS", DEFAULT_SESSION_MAX_AGE_SECONDS);
 }
 
 function base64UrlEncode(value: string) {
@@ -58,8 +68,8 @@ function safeEqual(a: string, b: string) {
   return timingSafeEqual(aBuffer, bBuffer);
 }
 
-export function createSessionToken(userId: string, role: UserRole) {
-  const maxAgeSeconds = getSessionMaxAgeSeconds();
+export function createSessionToken(userId: string, role: UserRole, rememberMe = false) {
+  const maxAgeSeconds = getSessionMaxAgeSeconds(rememberMe);
   const payload: SessionPayload = {
     userId,
     role,
@@ -94,15 +104,22 @@ export function verifySessionToken(token: string | undefined | null) {
   }
 }
 
-export function setSessionCookie(response: NextResponse, userId: string, role: UserRole) {
+export function setSessionCookie(
+  response: NextResponse,
+  userId: string,
+  role: UserRole,
+  options: { rememberMe?: boolean } = {},
+) {
+  const maxAge = getSessionMaxAgeSeconds(Boolean(options.rememberMe));
+
   response.cookies.set({
     name: SESSION_COOKIE_NAME,
-    value: createSessionToken(userId, role),
+    value: createSessionToken(userId, role, Boolean(options.rememberMe)),
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: getSessionMaxAgeSeconds(),
+    maxAge,
   });
 }
 

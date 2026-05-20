@@ -54,7 +54,8 @@ Request:
 ```json
 {
   "email": "jane@example.com",
-  "password": "Password123!"
+  "password": "Password123!",
+  "rememberMe": true
 }
 ```
 
@@ -75,6 +76,49 @@ Success `200`:
 ```
 
 Errors: `400` validation/invalid JSON, `401` invalid email or password.
+
+### PATCH `/api/account/profile`
+
+Auth required: USER or ADMIN
+
+Request:
+
+```json
+{
+  "name": "Jane Doe"
+}
+```
+
+Success `200` returns `{ "success": true, "user": { ... } }`.
+
+Rules: users can update only their own display name. Role and email are not accepted.
+
+Errors: `400` validation/invalid JSON, `401` authentication required.
+
+### PATCH `/api/account/password`
+
+Auth required: USER or ADMIN
+
+Request:
+
+```json
+{
+  "currentPassword": "OldPassword123!",
+  "newPassword": "NewPassword123!",
+  "confirmPassword": "NewPassword123!"
+}
+```
+
+Success `200`:
+
+```json
+{
+  "success": true,
+  "message": "Password updated."
+}
+```
+
+Errors: `400` validation/current password mismatch, `401` authentication required.
 
 ### POST `/api/auth/logout`
 
@@ -226,6 +270,46 @@ Success `200`:
 ```
 
 Errors: `401`, `403`, `404`.
+
+### POST `/api/admin/upload`
+
+Auth required: ADMIN
+
+Request: `multipart/form-data` with an `image` file.
+
+Rules:
+
+- Allows JPG, PNG, and WEBP images.
+- Maximum file size is 5MB.
+- Uploads through the server using `SUPABASE_SERVICE_ROLE_KEY`.
+- Returns a public Supabase Storage URL for the configured bucket.
+
+Success `200`:
+
+```json
+{
+  "success": true,
+  "imageUrl": "https://YOUR_PROJECT.supabase.co/storage/v1/object/public/menu-images/admin/file.jpg"
+}
+```
+
+Errors: `400` invalid file, `401`, `403`, `500` storage env missing, `502` storage upload failed.
+
+### GET `/api/admin/orders`
+
+Auth required: ADMIN
+
+Returns the 20 most recent placed orders with user and item summaries.
+
+Errors: `401`, `403`.
+
+### GET `/api/admin/contact-messages`
+
+Auth required: ADMIN
+
+Returns the 20 most recent contact messages.
+
+Errors: `401`, `403`.
 
 ## Contact
 

@@ -5,7 +5,7 @@ export const locations = [
     city: "Seattle",
     state: "WA",
     address: "1912 Pike Pl, Seattle, WA 98101",
-    hours: "Mon–Sun: 6:00 AM – 9:00 PM",
+    hours: "Mon-Sun: 6:00 AM - 9:00 PM",
   },
   {
     id: 2,
@@ -13,7 +13,7 @@ export const locations = [
     city: "New York",
     state: "NY",
     address: "750 Lexington Ave, New York, NY 10022",
-    hours: "Mon–Fri: 5:30 AM – 10:00 PM\nSat–Sun: 7:00 AM – 9:00 PM",
+    hours: "Mon-Fri: 5:30 AM - 10:00 PM\nSat-Sun: 7:00 AM - 9:00 PM",
   },
   {
     id: 3,
@@ -21,7 +21,7 @@ export const locations = [
     city: "Chicago",
     state: "IL",
     address: "401 N Michigan Ave, Chicago, IL 60611",
-    hours: "Mon–Sun: 6:00 AM – 8:00 PM",
+    hours: "Mon-Sun: 6:00 AM - 8:00 PM",
   },
   {
     id: 4,
@@ -29,7 +29,7 @@ export const locations = [
     city: "Los Angeles",
     state: "CA",
     address: "345 N Beverly Dr, Beverly Hills, CA 90210",
-    hours: "Mon–Sun: 6:00 AM – 9:30 PM",
+    hours: "Mon-Sun: 6:00 AM - 9:30 PM",
   },
   {
     id: 5,
@@ -37,7 +37,7 @@ export const locations = [
     city: "Miami",
     state: "FL",
     address: "1501 Collins Ave, Miami Beach, FL 33139",
-    hours: "Mon–Sun: 7:00 AM – 10:00 PM",
+    hours: "Mon-Sun: 7:00 AM - 10:00 PM",
   },
   {
     id: 6,
@@ -45,6 +45,6 @@ export const locations = [
     city: "Boston",
     state: "MA",
     address: "200 Boylston St, Boston, MA 02116",
-    hours: "Mon–Fri: 6:00 AM – 8:00 PM\nSat–Sun: 7:00 AM – 8:00 PM",
+    hours: "Mon-Fri: 6:00 AM - 8:00 PM\nSat-Sun: 7:00 AM - 8:00 PM",
   },
 ];

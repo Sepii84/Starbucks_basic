@@ -34,7 +34,9 @@ export async function POST(request: Request) {
   }
 
   const response = NextResponse.json({ success: true, user: serializeUser(user) });
-  setSessionCookie(response, user.id, user.role as UserRole);
+  setSessionCookie(response, user.id, user.role as UserRole, {
+    rememberMe: parsed.data.rememberMe,
+  });
 
   return response;
 }

@@ -46,18 +46,18 @@ export default function LocationsClient({ locations }: LocationsClientProps) {
   }
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "1fr 2fr", gap: "2rem" }}>
+    <div className="two-column-layout">
       <aside style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
         <form className="input-field" onSubmit={handleSearch}>
           <label htmlFor="search-location">Search by City or Zip Code</label>
-          <div style={{ display: "flex", gap: "0.5rem" }}>
+          <div className="responsive-actions">
             <input
               type="text"
               id="search-location"
               placeholder="e.g., Seattle, WA"
               value={draftQuery}
               onChange={(event) => setDraftQuery(event.target.value)}
-              style={{ flex: "1" }}
+              style={{ flex: "1", minWidth: "12rem" }}
             />
             <button className="button button-primary" type="submit" style={{ padding: "0.75rem 1rem" }}>
               Search
@@ -98,12 +98,9 @@ export default function LocationsClient({ locations }: LocationsClientProps) {
                   onClick={() => setSelectedLocation(location)}
                 >
                   <h3 style={{ fontSize: "1.1rem", fontWeight: "700", marginBottom: "0.25rem", color: "var(--sb-green-dark)" }}>{location.name}</h3>
-                  <p style={{ color: "#555", fontSize: "0.9rem", marginBottom: "0.5rem" }}>{location.address || "Address coming soon"}</p>
+                  <p style={{ color: "#555", fontSize: "0.9rem", marginBottom: "0.5rem" }}>{location.address || "Address unavailable"}</p>
                   <p style={{ color: "#777", fontSize: "0.85rem", whiteSpace: "pre-line" }}>{location.hours}</p>
-                  <div style={{ marginTop: "1rem", display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-                    <button className="button button-secondary" type="button" disabled style={{ padding: "0.4rem 0.8rem", fontSize: "0.8rem", cursor: "not-allowed", opacity: 0.65 }}>
-                      Ordering coming soon
-                    </button>
+                  <div className="responsive-actions" style={{ marginTop: "1rem" }}>
                     {location.address ? (
                       <a
                         className="button"
@@ -135,7 +132,7 @@ export default function LocationsClient({ locations }: LocationsClientProps) {
             {selectedLocation ? selectedLocation.name : "Select a store"}
           </p>
           <p style={{ fontSize: "0.9rem" }}>
-            {selectedLocation?.address || "Interactive map integration is coming soon."}
+            {selectedLocation?.address || "Map preview only in the BASIC version."}
           </p>
         </div>
       </div>

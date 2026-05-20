@@ -1,20 +1,24 @@
 import Link from "next/link";
+import { getCurrentUser } from "@/lib/auth/session";
 
-export default function HeroSection() {
+export default async function HeroSection() {
+  const user = await getCurrentUser();
+  const rewardsHref = user ? "/account" : "/login";
+
   return (
-    <section className="hero-section" style={{ background: 'var(--sb-green-dark)', color: 'var(--sb-white)', padding: '5rem 2rem', borderRadius: '12px', marginBottom: '3rem', textAlign: 'center', boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }}>
+    <section className="hero-section hero-panel">
       <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-        <h1 style={{ fontSize: '3.5rem', fontWeight: '800', marginBottom: '1.5rem', lineHeight: '1.1', textTransform: 'uppercase', letterSpacing: '0.02em' }}>
+        <h1 className="hero-title">
           Crafted to Perfection
         </h1>
         <p style={{ fontSize: '1.2rem', marginBottom: '2.5rem', color: 'var(--sb-gray-dark)', fontWeight: '500' }}>
           Experience the finest coffee, expertly roasted and brewed just for you. Start your morning right or find your afternoon pick-me-up.
         </p>
-        <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link href="/menu" className="button button-primary" style={{ background: 'var(--sb-white)', color: 'var(--sb-green-dark)' }}>
+        <div className="responsive-actions" style={{ justifyContent: 'center' }}>
+          <Link href="/menu" className="button button-light">
             View Menu
           </Link>
-          <Link href="/rewards" className="button button-secondary" style={{ borderColor: 'var(--sb-white)', color: 'var(--sb-white)' }}>
+          <Link href={rewardsHref} className="button button-outline-light">
             Join Rewards
           </Link>
         </div>

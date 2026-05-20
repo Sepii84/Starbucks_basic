@@ -28,6 +28,7 @@ cp .env.example .env
 
 ```bash
 DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE?schema=public"
+DIRECT_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE?schema=public"
 AUTH_SECRET="replace-this-with-a-secure-random-secret-minimum-32-characters"
 ```
 
@@ -92,17 +93,40 @@ Use `npm run prisma:deploy` or `npx prisma migrate deploy` for production migrat
 
 - User registration/login/logout
 - Signed httpOnly cookie sessions
+- Optional `Keep me signed in` longer session
 - Protected account page
+- Account profile name update and password change
 - Admin-only admin page
 - Public menu API
 - Admin menu create/update/delete API
 - Admin menu availability/featured toggles
+- Admin menu image upload through Supabase Storage
+- Admin quick actions for menu, orders, messages, refresh, and featured items
 - Basic cart/order API
 - Menu item ordering for logged-in users
 - Account page active cart and recent orders
 - Contact message API
+- Terms of Use and Privacy Policy pages
 - Prisma PostgreSQL database
 - Basic backend tests
+
+## Supabase Storage For Menu Images
+
+Admin image upload uses a server-only API route, `POST /api/admin/upload`,
+which uploads files to Supabase Storage and stores the returned public URL on
+the menu item. The route requires an authenticated admin.
+
+Required environment variables:
+
+```bash
+SUPABASE_URL="https://YOUR_PROJECT.supabase.co"
+SUPABASE_SERVICE_ROLE_KEY="server-only-service-role-key"
+SUPABASE_STORAGE_BUCKET="menu-images"
+```
+
+Create a public Supabase Storage bucket named `menu-images` or set
+`SUPABASE_STORAGE_BUCKET` to the bucket you created. Do not expose the service
+role key to the browser and do not prefix it with `NEXT_PUBLIC_`.
 
 ## Ordering Flow
 
@@ -124,15 +148,13 @@ To test locally:
 ## Functional Buttons
 
 - Header, footer, home CTA, rewards join, login/account/admin, menu, contact, and location navigation links route to real pages.
-- Login, register, logout, contact submission, ordering, and admin menu create/update/delete/toggle actions call real API routes.
+- Login, register, keep-me-signed-in, logout, account profile/password updates, contact submission, ordering, admin menu create/update/delete/toggle, admin upload, and quick actions call real API routes or scroll/link to real dashboard sections.
 - Location `Get Directions` buttons open Google Maps in a new tab using each store address.
 
-## BASIC Version Coming Soon
+## BASIC Version Scope Limits
 
 - Payments, checkout, discounts, and delivery are not implemented.
 - Rewards points/redemption logic is a placeholder.
-- Account setting edit buttons are disabled and marked as coming soon.
-- Admin quick actions outside menu management are disabled and marked as coming soon.
-- Privacy Policy and Terms pages are marked as coming soon.
+- Email changes are read-only in account settings.
 
 Antigravity should continue to own frontend visual refinement. Codex should handle backend/database/auth/API work in later stages.

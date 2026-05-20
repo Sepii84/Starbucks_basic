@@ -1,36 +1,28 @@
 export default function AboutPage() {
   const values = [
     {
-      icon: "☕",
+      icon: "Coffee",
       title: "Quality Coffee",
-      desc: "We source only the finest Arabica beans from farms around the world, ensuring every cup meets our highest standards.",
+      desc: "We source flavorful Arabica-style beans for a familiar coffee shop menu experience.",
     },
     {
-      icon: "🌱",
+      icon: "Planet",
       title: "Sustainability",
-      desc: "We are committed to ethical sourcing, reducing waste, and working toward a greener planet for future generations.",
+      desc: "This BASIC demo keeps the product story simple while preserving a responsible coffee brand tone.",
     },
     {
-      icon: "🤝",
+      icon: "People",
       title: "Community",
-      desc: "We believe every neighborhood deserves a welcoming place to gather, connect, and be inspired.",
+      desc: "The site is built around approachable ordering, account tools, and customer contact workflows.",
     },
   ];
 
   return (
     <div>
-      {/* Hero */}
-      <section
-        style={{
-          background: "var(--sb-green-dark)",
-          color: "var(--sb-white)",
-          padding: "5rem 2rem",
-          textAlign: "center",
-        }}
-      >
+      <section className="hero-panel" style={{ borderRadius: 0, marginBottom: 0 }}>
         <h1
           style={{
-            fontSize: "3rem",
+            fontSize: "clamp(2rem, 8vw, 3rem)",
             fontWeight: "800",
             marginBottom: "1rem",
             textTransform: "uppercase",
@@ -47,24 +39,22 @@ export default function AboutPage() {
             lineHeight: "1.7",
           }}
         >
-          From a single store in Seattle's Pike Place Market to coffeehouses
-          around the world, our story is one of passion, quality, and community.
+          Starbucks Basic is a demo coffee shop website inspired by familiar
+          cafe flows: browsing drinks, managing an account, placing simple
+          orders, and keeping store content fresh.
         </p>
       </section>
 
-      {/* Brand story */}
       <section
+        className="split-grid"
         style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "0",
           maxWidth: "1200px",
           margin: "4rem auto",
           padding: "0 2rem",
           alignItems: "center",
         }}
       >
-        <div style={{ paddingRight: "3rem" }}>
+        <div>
           <h2
             style={{
               fontSize: "2rem",
@@ -73,38 +63,37 @@ export default function AboutPage() {
               color: "var(--sb-green-dark)",
             }}
           >
-            Where It All Began
+            A Focused BASIC Build
           </h2>
           <p style={{ color: "#555", lineHeight: "1.8", marginBottom: "1rem" }}>
-            Starbucks opened its first store in 1971 in Seattle's Pike Place
-            Market. What started as a small coffee bean retailer soon became a
-            gathering place for the community — a "third place" between home and
-            work.
+            This project keeps the classic green, white, and black coffee shop
+            feel while focusing on core full-stack basics: authentication,
+            menu management, orders, account settings, and contact messages.
           </p>
           <p style={{ color: "#555", lineHeight: "1.8" }}>
-            Today, with thousands of locations across the globe, we still hold
-            true to that original mission: to inspire and nurture the human
-            spirit — one person, one cup, and one neighborhood at a time.
+            It is not affiliated with Starbucks Corporation and does not include
+            payment processing, delivery logistics, or enterprise features.
           </p>
         </div>
         <div
           style={{
             background: "var(--sb-gray)",
-            borderRadius: "12px",
-            height: "360px",
+            borderRadius: "8px",
+            minHeight: "320px",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            color: "#999",
-            fontWeight: "600",
-            fontSize: "1.1rem",
+            color: "#777",
+            fontWeight: "700",
+            fontSize: "1rem",
+            textAlign: "center",
+            padding: "2rem",
           }}
         >
-          Brand Image Placeholder
+          Starbucks Basic demo experience
         </div>
       </section>
 
-      {/* Values */}
       <section
         style={{
           background: "var(--sb-gray)",
@@ -122,18 +111,12 @@ export default function AboutPage() {
             Our Values
           </h2>
           <p style={{ color: "#666", marginBottom: "3rem" }}>
-            Everything we do is guided by these core principles.
+            Everything in this BASIC version is guided by practical, usable flows.
           </p>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-              gap: "2rem",
-            }}
-          >
+          <div className="card-grid">
             {values.map((v) => (
               <div key={v.title} className="card" style={{ textAlign: "center", padding: "2.5rem 2rem" }}>
-                <div style={{ fontSize: "2.5rem", marginBottom: "1rem" }}>
+                <div style={{ fontSize: "0.9rem", marginBottom: "1rem", fontWeight: 800, color: "var(--sb-green)", textTransform: "uppercase", letterSpacing: "0.04em" }}>
                   {v.icon}
                 </div>
                 <h3

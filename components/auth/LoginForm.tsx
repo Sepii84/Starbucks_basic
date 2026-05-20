@@ -13,6 +13,7 @@ export default function LoginForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [rememberMe, setRememberMe] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -26,7 +27,7 @@ export default function LoginForm() {
     const endpoint = mode === "login" ? "/api/auth/login" : "/api/auth/register";
     const body =
       mode === "login"
-        ? { email, password }
+        ? { email, password, rememberMe }
         : { name, email, password };
 
     try {
@@ -107,15 +108,21 @@ export default function LoginForm() {
         >
           <label
             style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "0.5rem",
-              cursor: "not-allowed",
-              color: "#666",
+            display: "flex",
+            alignItems: "center",
+            gap: "0.5rem",
+              cursor: mode === "login" ? "pointer" : "default",
+              color: mode === "login" ? "var(--sb-black)" : "#777",
             }}
           >
-            <input type="checkbox" disabled style={{ width: "auto", accentColor: "var(--sb-green)" }} />
-            Keep me signed in - coming soon
+            <input
+              type="checkbox"
+              checked={rememberMe}
+              disabled={mode !== "login"}
+              onChange={(event: ChangeEvent<HTMLInputElement>) => setRememberMe(event.target.checked)}
+              style={{ width: "auto", accentColor: "var(--sb-green)" }}
+            />
+            Keep me signed in
           </label>
           <button
             type="button"

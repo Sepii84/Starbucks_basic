@@ -25,10 +25,26 @@ In Vercel project settings, add:
 
 ```bash
 DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE?schema=public"
+DIRECT_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE?schema=public"
 AUTH_SECRET="a-secure-random-secret-at-least-32-characters"
+SESSION_MAX_AGE_SECONDS="604800"
+REMEMBER_ME_SESSION_MAX_AGE_SECONDS="2592000"
 ```
 
-`DIRECT_URL` is not used by the current Prisma schema. If your database provider gives both pooled and direct URLs, use a migration-safe direct URL when running migration commands, or update the schema deliberately to include `directUrl`.
+If your database provider gives both pooled and direct URLs, use the pooled URL
+for `DATABASE_URL` and the direct URL for `DIRECT_URL`.
+
+For admin menu image uploads, also add:
+
+```bash
+SUPABASE_URL="https://YOUR_PROJECT.supabase.co"
+SUPABASE_SERVICE_ROLE_KEY="server-only-service-role-key"
+SUPABASE_STORAGE_BUCKET="menu-images"
+```
+
+Create a public Supabase Storage bucket named `menu-images`, or set
+`SUPABASE_STORAGE_BUCKET` to your bucket name. Keep `SUPABASE_SERVICE_ROLE_KEY`
+server-only. Do not use `NEXT_PUBLIC_` for the service role key.
 
 ## 5. Run Migrations
 
@@ -69,8 +85,11 @@ Verify:
 - Public menu loading
 - Ordering flow
 - Account cart/order display
+- Account profile and password updates
 - Contact form storage
 - Header auth state
+- Admin image upload with Supabase Storage configured
+- Terms and Privacy footer links
 
 ## Notes
 

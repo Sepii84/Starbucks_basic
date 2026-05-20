@@ -107,6 +107,7 @@ export default function ContactForm() {
         variant="primary"
         type="submit"
         disabled={isLoading}
+        className="mobile-full"
         style={{
           marginTop: "0.5rem",
           alignSelf: "flex-start",
